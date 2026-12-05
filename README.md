@@ -1,6 +1,6 @@
 # First `simctl` call on GitHub-hosted macOS runners
 
-On the `macos-15` and `macos-26` runners, the first `xcrun simctl` command of a job can take from a few seconds to several minutes. Later calls take under a few seconds. On the runners where it is slow, `simdiskimaged` walks the whole file tree of one or more simulator runtimes before it finishes mounting them, and `simctl` waits for it.
+On the `validate.ymlmacos-15` and `macos-26` runners, the first `xcrun simctl` command of a job can take from a few seconds to several minutes. Later calls take under a few seconds. On the runners where it is slow, `simdiskimaged` walks the whole file tree of one or more simulator runtimes before it finishes mounting them, and `simctl` waits for it.
 
 This repository measures that, and compares it with the same runners after installing the CoreSimulator that comes with the `xcode-27` image's Xcode.
 
@@ -9,10 +9,11 @@ This repository measures that, and compares it with the same runners after insta
 Run the "First simctl call" workflow from the Actions tab, or:
 
 ```sh
-gh workflow run repro.yml --ref measure
+gh worgh workflow run validate.yml --ref measurekflow run repro.yml --ref measure
 ```
 
-Each run measures 5 jobs per image (`macos-15`, `macos-26`, `xcode-27`), and with `newer_coresimulator` 5 more on `macos-15` and `macos-26` with the newer CoreSimulator installed. The run's summary page shows a table.
+Each run measures 5 jobs per image (`macos-15`, `macos-26`, `xcode-./aggregate.py              # every completed run
+./aggregate.py RUN_ID ...   # these runs only27`), and with `newer_coresimulator` 5 more on `macos-15` and `macos-26` with the newer CoreSimulator installed. The run's summary page shows a table.
 
 To combine several runs:
 
@@ -23,7 +24,7 @@ To combine several runs:
 
 ## What a job does
 
-`measure.sh`:
+`measure.shmithril`:
 
 1. traces the file system calls of `simdiskimaged` with `fs_usage` from the moment it starts;
 2. times two `xcrun simctl list -j devices` calls;
